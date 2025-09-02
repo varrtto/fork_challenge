@@ -1,11 +1,14 @@
+import cluster from "cluster";
 import express from "express";
 import path from "path";
-import cluster from "cluster";
+import { config } from "./config/env";
+import basketballRoutes from "./routes/basketballRoutes";
+import weatherRoutes from "./routes/weatherRoutes";
 
 const numCPUs = require("os").cpus().length;
 
-const isDev = process.env.NODE_ENV !== "production";
-const PORT = process.env.PORT || 5000;
+const { NODE_ENV, PORT } = config;
+const isDev = NODE_ENV !== "production";
 
 // Multi-process to utilize all CPU cores.
 if (!isDev && cluster.isMaster) {
@@ -32,6 +35,9 @@ if (!isDev && cluster.isMaster) {
     res.set("Content-Type", "application/json");
     res.send('{"message":"Hello from the custom server!"}');
   });
+
+  app.use("/api", basketballRoutes);
+  app.use("/api", weatherRoutes);
 
   // All remaining requests return the React app, so it can handle routing.
   app.get("*", (request, response) => {

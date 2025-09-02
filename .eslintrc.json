@@ -35,6 +35,7 @@
     "import/no-unresolved": "error",
     "class-methods-use-this": "warn",
     "import/prefer-default-export": "off",
+    "comma-dangle": ["error", "always-multiline"],
     "react/function-component-definition": [
       2,
       {
